@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ-панель — Пристань Мимино</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#17110f">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- Вход -->
+  <div class="login-view" id="loginView">
+    <div class="login-card">
+      <a class="login-back" href="index.html">← Вернуться на сайт</a>
+      <img class="login-logo" src="assets/img/logo.webp" alt="Пристань Мимино" width="96" height="96">
+      <p class="admin-eyebrow">Админ-панель</p>
+      <h1>Пристань Мимино</h1>
+      <p class="login-sub">Управление сайтом, меню, опросом и сообщениями гостей.</p>
+      <form id="loginForm" novalidate>
+        <label class="afield">
+          <span>Пароль администратора</span>
+          <div class="pw-wrap">
+            <input type="password" id="loginPass" name="password" autocomplete="current-password" placeholder="Введите пароль" required>
+            <button type="button" class="pw-toggle" id="loginToggle" aria-label="Показать пароль">Показать</button>
+          </div>
+        </label>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button class="abtn abtn-primary abtn-full" type="submit" id="loginSubmit">Войти в панель</button>
+      </form>
+      <p class="login-note">Пароль по умолчанию сообщается вместе с сайтом. Сменить его можно в разделе «Настройки» после входа.</p>
+    </div>
+  </div>
+
+  <!-- Рабочая область -->
+  <div class="admin-shell" id="adminView" hidden>
+    <div class="sidebar-backdrop" id="sideBackdrop"></div>
+    <aside class="sidebar" id="sidebar">
+      <a class="side-brand" href="index.html" target="_blank" rel="noopener">
+        <img src="assets/img/logo.webp" alt="" width="46" height="46">
+        <span>
+          <strong>Пристань Мимино</strong>
+          <small>админ-панель</small>
+        </span>
+      </a>
+      <nav class="side-nav" id="sideNav" aria-label="Разделы админ-панели">
+        <button type="button" class="side-link is-active" data-tab="overview">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4V4zm9 0h7v4h-7V4zM4 13h7v7H4v-7zm9-3h7v10h-7V10z"/></svg>
+          Обзор
+        </button>
+        <button type="button" class="side-link" data-tab="messages">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 4h16v12H8l-4 4V4zm3 4v2h10V8H7zm0 4v2h7v-2H7z"/></svg>
+          Сообщения
+          <span class="side-badge" id="badgeMessages" hidden>0</span>
+        </button>
+        <button type="button" class="side-link" data-tab="menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 5h16v2H4V5zm0 6h16v2H4v-2zm0 6h10v2H4v-2z"/></svg>
+          Меню
+        </button>
+        <button type="button" class="side-link" data-tab="content">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 3h11l4 4v14H5V3zm2 2v14h11V8h-3V5H7zm2 6h7v2H9v-2zm0 4h7v2H9v-2z"/></svg>
+          Контент
+        </button>
+        <button type="button" class="side-link" data-tab="survey">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 5h16v2H4V5zm0 6h10v2H4v-2zm0 6h7v2H4v-2zm13-6 2 2 4-4-1.4-1.4L18 11.2l-.6-.6L16 11z"/></svg>
+          Опрос
+        </button>
+        <button type="button" class="side-link" data-tab="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.3 7.3 0 0 0-1.7-1L14.9 3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.4-1-2 3.4L6.4 11a7.8 7.8 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.3 7.3 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.3 7.3 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM12.9 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+          Настройки
+        </button>
+      </nav>
+      <div class="side-foot">
+        <a class="side-foot-link" href="index.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        <button type="button" class="side-foot-link" id="logoutBtn">Выйти из панели</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="side-toggle" id="sideToggle" aria-label="Открыть меню разделов">☰</button>
+          <h1 id="tabTitle">Обзор</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="save-state" id="saveState">Загрузка…</span>
+          <button type="button" class="abtn abtn-ghost abtn-sm" id="reloadBtn">Обновить данные</button>
+        </div>
+      </header>
+
+      <main class="content" id="adminContent">
+        <section class="tab-panel" id="panel-overview" data-panel="overview"></section>
+        <section class="tab-panel" id="panel-messages" data-panel="messages" hidden></section>
+        <section class="tab-panel" id="panel-menu" data-panel="menu" hidden></section>
+        <section class="tab-panel" id="panel-content" data-panel="content" hidden></section>
+        <section class="tab-panel" id="panel-survey" data-panel="survey" hidden></section>
+        <section class="tab-panel" id="panel-settings" data-panel="settings" hidden></section>
+      </main>
+    </div>
+
+    <div class="save-bar" id="saveBar" hidden>
+      <span class="save-bar-text"><span class="save-dot" aria-hidden="true"></span><span id="saveBarText">Есть несохранённые изменения</span></span>
+      <div class="save-bar-actions">
+        <button type="button" class="abtn abtn-ghost" id="discardBtn">Отменить</button>
+        <button type="button" class="abtn abtn-primary" id="saveContentBtn">Сохранить и опубликовать</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="atoast" id="atoast" role="status" aria-live="polite"></div>
+
+  <dialog class="aconfirm" id="confirmDialog">
+    <p id="confirmText"></p>
+    <div class="aconfirm-actions">
+      <button type="button" class="abtn abtn-ghost" id="confirmCancel">Отмена</button>
+      <button type="button" class="abtn abtn-danger" id="confirmOk">Подтвердить</button>
+    </div>
+  </dialog>
+
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>

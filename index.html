@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пристань Мимино — кафе грузинской кухни в Глазове</title>
+  <meta name="description" content="Кафе «Пристань Мимино» в Глазове: грузинская кухня, домашние хачапури, хинкали и пироги собственной пекарни. ул. Карла Маркса, 4. Бронь столов: +7 909 058-23-53.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Пристань Мимино — кафе грузинской кухни в Глазове">
+  <meta property="og:description" content="Домашняя грузинская кухня, хачапури и пироги из собственной пекарни. Глазов, ул. Карла Маркса, 4.">
+  <meta property="og:image" content="https://prismacat-ui.github.io/pristan-mimino/assets/img/og-cover.jpg">
+  <meta property="og:url" content="https://prismacat-ui.github.io/pristan-mimino/">
+  <meta name="theme-color" content="#1c1412">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Пристань Мимино",
+    "description": "Семейное кафе грузинской кухни в Глазове: хачапури, хинкали, пироги собственной пекарни, домашние сыры и соусы.",
+    "servesCuisine": ["Грузинская", "Кавказская"],
+    "telephone": "+7-909-058-23-53",
+    "priceRange": "₽₽",
+    "url": "https://prismacat-ui.github.io/pristan-mimino/",
+    "image": "https://prismacat-ui.github.io/pristan-mimino/assets/img/og-cover.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Карла Маркса, 4",
+      "addressLocality": "Глазов",
+      "addressRegion": "Удмуртская Республика",
+      "addressCountry": "RU"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 58.1419268, "longitude": 52.6874396 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Sunday"], "opens": "11:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "11:00", "closes": "23:00" }
+    ],
+    "sameAs": ["https://vk.ru/pristanmimino"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Перейти к меню</a>
+
+  <div class="announce" id="announceBar" hidden>
+    <div class="container announce-inner">
+      <span class="announce-dot" aria-hidden="true"></span>
+      <p id="announceText"></p>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Пристань Мимино — на главную">
+        <img class="brand-logo" src="assets/img/logo.webp" alt="Логотип кафе «Пристань Мимино»" width="52" height="52">
+        <span class="brand-text">
+          <span class="brand-name" data-brand>Пристань Мимино</span>
+          <span class="brand-sub">кафе · Глазов</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+        <a href="#about">О кафе</a>
+        <a href="#menu">Меню</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#chat">Общение</a>
+        <a href="#contacts">Контакты</a>
+        <a class="nav-phone" data-phone-link href="tel:+79090582353">
+          <span data-phone>+7 (909) 058-23-53</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-red btn-sm header-call" data-phone-link href="tel:+79090582353">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>
+          Позвонить
+        </a>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-ornament" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-light" data-hero-eyebrow>Глазов · улица Карла Маркса, 4</p>
+          <h1 class="hero-title">
+            <span data-hero-title>Пристань Мимино</span>
+          </h1>
+          <p class="hero-subtitle" data-hero-subtitle>Грузинская кухня, домашние пироги и хачапури</p>
+          <p class="hero-text" data-hero-text></p>
+          <div class="hero-actions">
+            <a class="btn btn-red" href="#menu">Смотреть меню</a>
+            <a class="btn btn-outline-light" data-phone-link href="tel:+79090582353">Забронировать стол</a>
+          </div>
+          <div class="hero-meta">
+            <span class="status-pill" data-open-status>
+              <span class="status-dot"></span><span class="status-text">Уточняем график…</span>
+            </span>
+            <span class="hero-rating" data-rating-wrap hidden>
+              <strong data-rating>4,4</strong> на Яндекс Картах
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-photo">
+            <img id="heroImg" src="assets/img/hero.webp" alt="Фирменное блюдо кафе «Пристань Мимино»" width="1100" height="1467">
+            <figcaption class="hero-caption" data-hero-caption></figcaption>
+          </figure>
+          <div class="hero-card">
+            <img src="assets/img/logo.webp" alt="" width="56" height="56" aria-hidden="true">
+            <div>
+              <strong data-brand>Пристань Мимино</strong>
+              <span data-hero-card-note>семейное кафе грузинской кухни</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Коротко о кафе">
+      <div class="container facts-grid">
+        <div class="fact">
+          <span class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+          </span>
+          <div>
+            <span class="fact-label">Адрес</span>
+            <strong data-fact-address>г. Глазов, ул. Карла Маркса, 4</strong>
+            <span data-fact-landmark>сторона пляжа</span>
+          </div>
+        </div>
+        <div class="fact">
+          <span class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6V7h-2v6.4l4.7 2.8 1-1.7-3.7-1.9z"/></svg>
+          </span>
+          <div>
+            <span class="fact-label">Сегодня</span>
+            <strong data-fact-today>11:00 — 22:00</strong>
+            <span data-open-status-text>проверяем график</span>
+          </div>
+        </div>
+        <div class="fact">
+          <span class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>
+          </span>
+          <div>
+            <span class="fact-label">Бронь и доставка</span>
+            <a data-phone-link href="tel:+79090582353"><strong data-phone>+7 (909) 058-23-53</strong></a>
+            <span data-fact-delivery>ежедневно с 10:00 до 21:00</span>
+          </div>
+        </div>
+        <div class="fact">
+          <span class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12.8 2.2c-.5-.2-1.1.1-1.2.6L7.9 15.2 4.6 13c-.5-.3-1.1-.2-1.5.2l-.6.7 4.7 4.6c.4.4 1 .4 1.3-.1L14.6 4c.3-.6.1-1.5-1.8-1.8zM19 7c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 2.2c1.5 0 2.8 1.3 2.8 2.8S20.5 14.8 19 14.8s-2.8-1.3-2.8-2.8S17.5 9.2 19 9.2z"/></svg>
+          </span>
+          <div>
+            <span class="fact-label">ВКонтакте</span>
+            <strong><span data-subscribers>9 654</span> подписчика</strong>
+            <a class="fact-link" data-vk-link href="https://vk.ru/pristanmimino" target="_blank" rel="noopener">Сообщество кафе</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media" data-reveal>
+            <img id="aboutImg" src="assets/img/about.webp" alt="Официант кафе «Пристань Мимино» с фирменным блюдом" width="900" height="1200" loading="lazy">
+            <div class="about-stamp" aria-hidden="true">
+              <span>своя</span>
+              <strong>пекарня</strong>
+              <span>и домашний сыр</span>
+            </div>
+          </div>
+          <div class="about-copy" data-reveal>
+            <p class="eyebrow" data-about-eyebrow>О кафе</p>
+            <h2 class="section-title" data-about-title>Семейное кафе с большим грузинским столом</h2>
+            <p class="lead" data-about-text></p>
+            <div class="features" id="aboutFeatures"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Меню</p>
+            <h2 class="section-title">Грузинская классика и выпечка из своей пекарни</h2>
+          </div>
+          <p class="section-note" data-menu-note></p>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="menu-chips" id="menuChips" role="tablist" aria-label="Категории меню"></div>
+          <label class="menu-search">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 4.9 14.3l4.9 4.9 1.4-1.4-4.9-4.9A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+            <input id="menuSearch" type="search" placeholder="Найти блюдо…" aria-label="Поиск по меню" autocomplete="off">
+          </label>
+        </div>
+
+        <p class="menu-result" id="menuResult" aria-live="polite"></p>
+        <div class="menu-grid" id="menuGrid"></div>
+
+        <div class="menu-foot">
+          <a class="btn btn-outline" id="menuAlbumLink" href="https://vk.ru/album-31902767_150321002" target="_blank" rel="noopener">Полное меню в альбоме ВКонтакте</a>
+          <p>Хотите заказать блюдо на праздничный стол или забронировать столик? <a data-phone-link href="tel:+79090582353">Позвоните нам</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="promo">
+      <div class="container">
+        <div class="promo-grid">
+          <article class="promo-card promo-card-red" data-reveal>
+            <span class="promo-badge">Акция</span>
+            <h2 class="promo-title" data-promo-title>Именинникам — скидка 10%</h2>
+            <p data-promo-text></p>
+          </article>
+          <article class="promo-card" data-reveal>
+            <span class="promo-badge promo-badge-dark">Банкеты</span>
+            <h2 class="promo-title" data-banquet-title>Банкеты и праздники</h2>
+            <p data-banquet-text></p>
+            <a class="text-link" id="rulesLink" href="https://vk.ru/wall-31902767_3287" target="_blank" rel="noopener">Правила посещения и банкетов →</a>
+          </article>
+        </div>
+        <div class="delivery-strip" data-reveal>
+          <span class="delivery-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M3 6h11v9H3V6zm12 3h3.5l2.5 3v3h-2a2 2 0 0 1-4 0v-6zM7 19a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm10 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+          </span>
+          <p data-delivery-text></p>
+          <a class="btn btn-red btn-sm" data-phone-link href="tel:+79090582353">Заказать доставку</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Галерея</p>
+            <h2 class="section-title">Атмосфера и блюда «Пристани Мимино»</h2>
+          </div>
+          <p class="section-note">Фотографии из официального сообщества ВКонтакте. Нажмите на фото, чтобы увеличить.</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section chat-section" id="chat">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Общение</p>
+            <h2 class="section-title" data-survey-title>Интересен ли вам этот сайт?</h2>
+          </div>
+          <p class="section-note" data-survey-text></p>
+        </div>
+
+        <div class="chat-layout">
+          <aside class="chat-stats" aria-label="Результаты опроса">
+            <div class="stat-card" id="pollCard">
+              <h3 class="stat-title">Ответы гостей</h3>
+              <p class="stat-question" data-survey-question></p>
+              <div id="pollBars" class="poll-bars"></div>
+              <p class="stat-total" id="pollTotal"></p>
+            </div>
+            <div class="stat-card" id="needsCard">
+              <h3 class="stat-title">Что гостям нужно от сайта</h3>
+              <div id="needsBars" class="poll-bars poll-bars-needs"></div>
+              <p class="stat-total" id="needsTotal"></p>
+            </div>
+          </aside>
+
+          <div class="chat-form-card" id="chatFormCard">
+            <h3 class="card-title">Написать и ответить</h3>
+            <p class="card-hint">Сообщение появится в ленте ниже, а администратор кафе сможет ответить вам здесь же.</p>
+            <form id="chatForm" novalidate>
+              <div class="form-row">
+                <label class="field">
+                  <span>Ваше имя <em>необязательно</em></span>
+                  <input name="name" type="text" maxlength="40" placeholder="Гость" autocomplete="name">
+                </label>
+                <label class="field">
+                  <span>Контакт для ответа <em>не публикуется</em></span>
+                  <input name="contact" type="text" maxlength="80" placeholder="Телефон, Telegram или VK" autocomplete="off">
+                </label>
+              </div>
+
+              <fieldset class="fieldset" id="pollFieldset">
+                <legend data-survey-question>Интересен ли вам такой сайт кафе?</legend>
+                <div class="radio-grid" id="answerOptions"></div>
+              </fieldset>
+
+              <fieldset class="fieldset" id="needsFieldset">
+                <legend>Что вам было бы полезно на сайте?</legend>
+                <div class="chip-checks" id="needOptions"></div>
+              </fieldset>
+
+              <label class="field">
+                <span>Сообщение или пожелание <em>*</em></span>
+                <textarea name="text" id="chatText" rows="4" maxlength="600" required placeholder="Например: хочу видеть актуальное меню и возможность забронировать столик онлайн…"></textarea>
+                <span class="char-count"><span id="chatCount">0</span> / 600</span>
+              </label>
+
+              <label class="hp-field" aria-hidden="true">
+                Ваш сайт
+                <input name="website" type="text" tabindex="-1" autocomplete="off">
+              </label>
+
+              <div class="form-foot">
+                <p class="form-note">Поля со звёздочкой обязательны. Не указывайте паспортные данные и другую чувствительную информацию.</p>
+                <button class="btn btn-red" type="submit" id="chatSubmit">Отправить сообщение</button>
+              </div>
+              <p class="form-status" id="chatFormStatus" role="status" aria-live="polite"></p>
+            </form>
+            <div class="form-closed" id="chatClosed" hidden>
+              <strong>Приём сообщений временно приостановлен.</strong>
+              <p>Позвоните нам по телефону <a data-phone-link href="tel:+79090582353">+7 (909) 058-23-53</a> или напишите во <a data-vk-link href="https://vk.ru/pristanmimino" target="_blank" rel="noopener">ВКонтакте</a>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feed-head">
+          <h3 class="feed-title">Сообщения гостей <span id="feedCount" class="feed-count">0</span></h3>
+          <button class="btn btn-ghost btn-sm" type="button" id="feedRefresh">Обновить ленту</button>
+        </div>
+        <div class="feed" id="feed" aria-live="polite">
+          <div class="feed-empty">Загружаем сообщения…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Контакты</p>
+            <h2 class="section-title">Как нас найти</h2>
+          </div>
+          <p class="section-note">Мы в Глазове, на стороне пляжа. Лучше всего добираться по адресу: ул. Карла Маркса, 4.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contacts-info" data-reveal>
+            <div class="contact-block">
+              <span class="contact-label">Адрес</span>
+              <strong data-contact-address>г. Глазов, ул. Карла Маркса, 4</strong>
+              <span data-contact-landmark>сторона пляжа</span>
+            </div>
+            <div class="contact-block">
+              <span class="contact-label">Телефон</span>
+              <a class="contact-phone" data-phone-link href="tel:+79090582353"><span data-phone>+7 (909) 058-23-53</span></a>
+              <span>бронь столов и доставка</span>
+            </div>
+            <div class="contact-block">
+              <span class="contact-label">Часы работы</span>
+              <table class="schedule" id="scheduleTable"></table>
+              <p class="schedule-note" data-schedule-note></p>
+            </div>
+            <div class="contact-block">
+              <span class="contact-label">Мы в сети</span>
+              <a class="text-link" data-vk-link href="https://vk.ru/pristanmimino" target="_blank" rel="noopener">Сообщество ВКонтакте</a>
+              <a class="text-link" id="vkAlbumLink" href="https://vk.ru/album-31902767_150321002" target="_blank" rel="noopener">Альбом «Меню кафе»</a>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-red" data-phone-link href="tel:+79090582353">Позвонить</a>
+              <a class="btn btn-outline" id="mapLink" href="https://yandex.ru/maps/" target="_blank" rel="noopener">Открыть на Яндекс Картах</a>
+            </div>
+          </div>
+
+          <div class="map-wrap" data-reveal>
+            <iframe id="mapFrame" title="Кафе «Пристань Мимино» на карте: Глазов, ул. Карла Маркса, 4" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/logo.webp" alt="" width="60" height="60" aria-hidden="true">
+        <div>
+          <strong data-brand>Пристань Мимино</strong>
+          <p>Семейное кафе грузинской кухни в Глазове. Домашний сыр, соусы и выпечка собственного производства.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <span class="footer-title">Разделы</span>
+        <a href="#about">О кафе</a>
+        <a href="#menu">Меню</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#chat">Общение</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-title">Контакты</span>
+        <a data-phone-link href="tel:+79090582353"><span data-phone>+7 (909) 058-23-53</span></a>
+        <span data-contact-address>г. Глазов, ул. Карла Маркса, 4</span>
+        <span data-footer-hours></span>
+        <a data-vk-link href="https://vk.ru/pristanmimino" target="_blank" rel="noopener">vk.ru/pristanmimino</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="footerYear"></span> Кафе «Пристань Мимино». Сайт сделан по материалам официального сообщества ВКонтакте.</span>
+      <a class="footer-admin" href="admin.html">Панель администратора</a>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Быстрые действия">
+    <a data-phone-link href="tel:+79090582353">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>
+      Позвонить
+    </a>
+    <a href="#menu">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 5h16v2H4V5zm0 6h16v2H4v-2zm0 6h10v2H4v-2z"/></svg>
+      Меню
+    </a>
+    <a href="#chat">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 4h16v12H8l-4 4V4zm3 4v2h10V8H7zm0 4v2h7v-2H7z"/></svg>
+      Написать
+    </a>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр фотографии">
+    <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Закрыть">×</button>
+    <img id="lightboxImg" src="" alt="">
+    <p id="lightboxCaption"></p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
