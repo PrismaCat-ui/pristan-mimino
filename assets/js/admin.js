@@ -106,12 +106,6 @@
     return many;
   }
 
-  async function sha256(text) {
-    const data = new TextEncoder().encode(String(text));
-    const buffer = await window.crypto.subtle.digest('SHA-256', data);
-    return Array.prototype.map.call(new Uint8Array(buffer), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-  }
-
   function toast(message, kind) {
     if (!els.atoast) return;
     els.atoast.textContent = message;
@@ -140,78 +134,6 @@
       pendingConfirm = null;
       resolve(result);
     }
-  }
-
-  // ================== Вход и сессия ==================
-  function showLogin() {
-    els.adminView.hidden = true;
-    els.loginView.hidden = false;
-    els.loginPass.value = '';
-    els.loginError.textContent = '';
-    els.loginSubmit.disabled = false;
-    els.loginSubmit.textContent = 'Войти в панель';
-    setTimeout(function () { try { els.loginPass.focus(); } catch (error) { /* ignore */ } }, 40);
-  }
-
-  async function handleLoginSubmit(event) {
-    event.preventDefault();
-    const pass = els.loginPass.value;
-    if (!pass) {
-      els.loginError.textContent = 'Введите пароль администратора.';
-      els.loginPass.focus();
-      return;
-    }
-    if (!window.crypto || !window.crypto.subtle) {
-      els.loginError.textContent = 'Для входа откройте сайт по HTTPS или через localhost.';
-      return;
-    }
-    els.loginSubmit.disabled = true;
-    els.loginSubmit.textContent = 'Проверяем…';
-    els.loginError.textContent = '';
-
-    let target = String(CONFIG.adminPassHash || '').toLowerCase();
-    try {
-      const loaded = await S.loadChat();
-      state.chat = loaded.chat;
-      state.chatError = null;
-      if (loaded.chat.settings.passHash) target = loaded.chat.settings.passHash;
-    } catch (error) {
-      state.chatError = error.message || 'Хранилище недоступно';
-    }
-
-    let hash = '';
-    try { hash = await sha256(pass); } catch (error) { hash = ''; }
-    els.loginSubmit.disabled = false;
-    els.loginSubmit.textContent = 'Войти в панель';
-
-    if (hash && hash === target) {
-      try { sessionStorage.setItem('pm_admin_session', '1'); } catch (error) { /* ignore */ }
-      els.loginPass.value = '';
-      els.loginView.hidden = true;
-      els.adminView.hidden = false;
-      updateSaveUI();
-      state.tab = 'overview';
-      switchTab('overview');
-      await loadAll();
-    } else {
-      els.loginError.textContent = 'Неверный пароль. Попробуйте ещё раз.';
-      els.loginPass.select();
-    }
-  }
-
-  function logout() {
-    try { sessionStorage.removeItem('pm_admin_session'); } catch (error) { /* ignore */ }
-    state.content = null;
-    state.savedContent = null;
-    state.chat = null;
-    state.chatError = null;
-    state.contentError = null;
-    state.dirty = false;
-    state.loaded = false;
-    state.tab = 'overview';
-    state.msgFilter = 'all';
-    state.msgSearch = '';
-    showLogin();
   }
 
   // ================== Загрузка ==================
@@ -454,7 +376,7 @@
         '<div class="acard acard-warn"><h3>Коротко о том, как это работает</h3><ul>' +
           '<li>Контент публикуется в textdb.online под случайным ключом — изменения видны всем посетителям сразу после публикации.</li>' +
           '<li>Сообщения и ответы на опрос хранятся в той же записи <code>-chat</code>; форма на сайте обновляет ленту автоматически.</li>' +
-          '<li>Админ-панель — клиентская: пароль проверяется в браузере. Это подходит для демонстрации и небольшого кафе, но не заменяет полноценную авторизацию.</li>' +
+          '<li>Админ-панель открыта без пароля: любой, у кого есть ссылка, может менять контент, меню и отвечать на сообщения. Это удобно для демонстрации и оценки концепта, но для постоянной работы кафе нужна авторизация и собственный бэкенд.</li>' +
           '<li>Сервис бесплатный: записи, к которым не обращались 30 дней, могут быть очищены. Периодически скачивайте резервную копию.</li>' +
         '</ul></div>' +
       '</div>';
@@ -1224,20 +1146,11 @@
           '<span><strong>Приём сообщений открыт</strong><small>Если выключить, форма на сайте скроется, а гости увидят сообщение о временной паузе.</small></span></label>' +
           '<label class="check-row"><input type="checkbox" data-setting-toggle="pollOpen"' + (state.chat.settings.pollOpen !== false ? ' checked' : '') + '>' +
           '<span><strong>Опрос открыт</strong><small>Если выключить, поля опроса исчезнут из формы, а сообщения можно будет оставлять без ответов на вопросы.</small></span></label>' +
-        '</div>' +
-        '<div class="acard"><h3>Смена пароля администратора</h3><p class="acard-sub">Пароль хранится в виде SHA-256 хеша. Используйте надёжный пароль: панель клиентская, и хеш доступен в исходном коде страницы.</p>' +
-          '<form id="passForm" class="pw-form" novalidate autocomplete="off">' +
-            '<label class="afield"><span>Текущий пароль</span><input type="password" name="current" autocomplete="current-password" required></label>' +
-            '<label class="afield"><span>Новый пароль</span><input type="password" name="next" autocomplete="new-password" minlength="6" required></label>' +
-            '<label class="afield"><span>Повторите новый</span><input type="password" name="repeat" autocomplete="new-password" minlength="6" required></label>' +
-            '<button type="submit" class="abtn abtn-primary">Сменить пароль</button>' +
-          '</form>' +
-          '<p class="form-msg" id="passMsg" role="status"></p>' +
         '</div>';
     }
 
     panel.innerHTML =
-      '<div class="panel-head"><div><h2>Настройки</h2><p>Приём сообщений, пароль администратора, резервная копия и краткая справка о хранении данных.</p></div></div>' +
+      '<div class="panel-head"><div><h2>Настройки</h2><p>Приём сообщений и опрос, резервная копия и краткая справка о хранении данных.</p></div></div>' +
       chatCards +
       '<div class="acard"><h3>Резервная копия</h3><p class="acard-sub">Скачайте JSON с контентом, меню, настройками и всеми сообщениями (включая контакты гостей). В копию попадёт текущий черновик контента, если он ещё не опубликован. Файл можно сохранить как резервную копию или основу для переноса на другой хостинг.</p>' +
         '<div class="export-row"><button type="button" class="abtn abtn-ghost" data-export="backup">Скачать резервную копию</button>' +
@@ -1246,7 +1159,7 @@
       '<div class="acard acard-warn"><h3>Как это работает и что важно знать</h3><ul>' +
         '<li><strong>Хранилище:</strong> textdb.online, случайный ключ <code>' + esc(String(CONFIG.remoteKey || '').slice(0, 12)) + '…</code>. Запись публичная: любой, кто знает ключ (он есть в коде сайта), может прочитать данные.</li>' +
         '<li><strong>Срок жизни:</strong> сервис бесплатный и может удалить записи, к которым не обращались 30 дней. Пока сайт открывают, запись продлевается. Регулярно делайте резервную копию.</li>' +
-        '<li><strong>Пароль:</strong> проверяется в браузере, поэтому это защита от случайных посетителей, а не полноценная авторизация. Для боевого сайта нужен собственный бэкенд с серверной проверкой прав.</li>' +
+        '<li><strong>Доступ:</strong> панель открыта без пароля — любой, у кого есть ссылка, может менять контент и читать сообщения с контактами гостей. Для боевого сайта нужен собственный бэкенд с авторизацией.</li>' +
         '<li><strong>Контакты гостей:</strong> поле «Контакт для ответа» не показывается в публичной ленте, но хранится в той же публичной записи — не стоит указывать там что-то кроме телефона или ника.</li>' +
         '<li><strong>Лимит:</strong> одна запись чата — до ' + Math.round(S.MAX_CHAT_CHARS / 1000) + ' тысяч символов; самые старые обработанные сообщения могут автоматически вытесняться.</li>' +
       '</ul></div>';
@@ -1270,50 +1183,6 @@
     if (input) {
       input.disabled = false;
       if (!updated) input.checked = !checked;
-    }
-  }
-
-  async function handlePassForm(form) {
-    const msgEl = $('#passMsg');
-    const setMsg = function (text, kind) {
-      if (!msgEl) return;
-      msgEl.textContent = text;
-      msgEl.className = 'form-msg' + (kind ? ' is-' + kind : '');
-    };
-    const current = form.elements.current.value;
-    const next = form.elements.next.value;
-    const repeat = form.elements.repeat.value;
-    if (!current || !next || !repeat) { setMsg('Заполните все три поля.', 'error'); return; }
-    if (next.length < 6) { setMsg('Новый пароль должен быть не короче 6 символов.', 'error'); return; }
-    if (next !== repeat) { setMsg('Новые пароли не совпадают.', 'error'); return; }
-    if (!state.chat) { setMsg('Нет связи с хранилищем сообщений.', 'error'); return; }
-    if (!window.crypto || !window.crypto.subtle) { setMsg('Смена пароля доступна только по HTTPS или на localhost.', 'error'); return; }
-
-    const currentHash = state.chat.settings.passHash || String(CONFIG.adminPassHash || '').toLowerCase();
-    let currentEntered = '';
-    try { currentEntered = await sha256(current); } catch (error) { currentEntered = ''; }
-    if (currentEntered !== currentHash) { setMsg('Текущий пароль указан неверно.', 'error'); return; }
-    let newHash = '';
-    try { newHash = await sha256(next); } catch (error) { newHash = ''; }
-    if (!newHash) { setMsg('Не удалось вычислить хеш пароля.', 'error'); return; }
-    if (newHash === currentHash) { setMsg('Новый пароль совпадает с текущим.', 'error'); return; }
-
-    const btn = form.querySelector('button[type="submit"]');
-    if (btn) btn.disabled = true;
-    setMsg('Сохраняем новый пароль…', '');
-    const updated = await mutateChatUI(function (draft) {
-      draft.settings.passHash = newHash;
-    }, function (after) {
-      return after.settings.passHash === newHash;
-    });
-    if (btn) btn.disabled = false;
-    if (updated) {
-      form.reset();
-      setMsg('Пароль изменён. При следующем входе используйте новый пароль.', 'ok');
-      toast('Пароль изменён', 'ok');
-      // Обновляем подсказку в карточке не требуется; состояние чата уже новое.
-    } else {
-      setMsg('Не удалось сменить пароль. Попробуйте ещё раз.', 'error');
     }
   }
 
@@ -1492,23 +1361,10 @@
     if (form.id === 'catAddForm') {
       event.preventDefault();
       handleAddCategory();
-    } else if (form.id === 'passForm') {
-      event.preventDefault();
-      handlePassForm(form);
     }
   }
 
   function bindEvents() {
-    els.loginForm.addEventListener('submit', handleLoginSubmit);
-    els.loginToggle.addEventListener('click', function () {
-      const show = els.loginPass.type === 'password';
-      els.loginPass.type = show ? 'text' : 'password';
-      els.loginToggle.textContent = show ? 'Скрыть' : 'Показать';
-      els.loginToggle.setAttribute('aria-label', show ? 'Скрыть пароль' : 'Показать пароль');
-      els.loginPass.focus();
-    });
-
-    els.logoutBtn.addEventListener('click', logout);
     els.sideNav.addEventListener('click', function (event) {
       const btn = event.target.closest('[data-tab]');
       if (btn) switchTab(btn.getAttribute('data-tab'));
@@ -1572,18 +1428,11 @@
   }
 
   function init() {
-    els.loginView = $('#loginView');
-    els.loginForm = $('#loginForm');
-    els.loginPass = $('#loginPass');
-    els.loginToggle = $('#loginToggle');
-    els.loginError = $('#loginError');
-    els.loginSubmit = $('#loginSubmit');
     els.adminView = $('#adminView');
     els.sidebar = $('#sidebar');
     els.sideBackdrop = $('#sideBackdrop');
     els.sideNav = $('#sideNav');
     els.sideToggle = $('#sideToggle');
-    els.logoutBtn = $('#logoutBtn');
     els.badgeMessages = $('#badgeMessages');
     els.tabTitle = $('#tabTitle');
     els.saveState = $('#saveState');
@@ -1607,18 +1456,10 @@
 
     bindEvents();
 
-    let logged = false;
-    try { logged = sessionStorage.getItem('pm_admin_session') === '1'; } catch (error) { logged = false; }
-    if (logged) {
-      els.loginView.hidden = true;
-      els.adminView.hidden = false;
-      updateSaveUI();
-      state.tab = 'overview';
-      switchTab('overview');
-      loadAll();
-    } else {
-      showLogin();
-    }
+    updateSaveUI();
+    state.tab = 'overview';
+    switchTab('overview');
+    loadAll();
   }
 
   if (document.readyState === 'loading') {

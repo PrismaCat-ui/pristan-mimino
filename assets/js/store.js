@@ -167,7 +167,7 @@
     return {
       v: 1,
       updatedAt: new Date().toISOString(),
-      settings: { chatOpen: true, pollOpen: true, passHash: null },
+      settings: { chatOpen: true, pollOpen: true },
       messages: []
     };
   }
@@ -181,8 +181,7 @@
       updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : base.updatedAt,
       settings: {
         chatOpen: settings.chatOpen !== false,
-        pollOpen: settings.pollOpen !== false,
-        passHash: typeof settings.passHash === 'string' && /^[a-f0-9]{64}$/i.test(settings.passHash) ? settings.passHash.toLowerCase() : null
+        pollOpen: settings.pollOpen !== false
       },
       messages: []
     };
