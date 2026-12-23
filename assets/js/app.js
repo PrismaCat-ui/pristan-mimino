@@ -398,7 +398,9 @@
 
     els.menuGrid.innerHTML = items.map(function (entry) {
       const item = entry.item;
-      return '<article class="menu-item">' +
+      const image = safeImageUrl(item.image, '');
+      return '<article class="menu-item' + (image ? ' has-image' : '') + '">' +
+        (image ? '<img class="menu-item-img" src="' + esc(image) + '" alt="' + esc(item.name || 'Блюдо') + '" loading="lazy">' : '') +
         (query ? '<span class="menu-item-cat">' + esc(entry.cat.title) + '</span>' : '') +
         '<div class="menu-item-head"><h3 class="menu-item-name">' + esc(item.name || '') + '</h3>' +
         (item.price ? '<span class="menu-item-price">' + esc(item.price) + '</span>' : '') + '</div>' +
@@ -715,6 +717,10 @@
       els.menuSearch.value = '';
       renderMenu();
     });
+    els.menuGrid.addEventListener('error', function (event) {
+      const img = event.target;
+      if (img && img.classList && img.classList.contains('menu-item-img')) img.remove();
+    }, true);
     els.menuSearch.addEventListener('input', function () {
       state.search = els.menuSearch.value || '';
       renderMenu();

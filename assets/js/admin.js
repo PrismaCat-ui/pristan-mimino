@@ -716,6 +716,160 @@
     return state.content.menu.find(function (c) { return c.id === state.menuCatId; }) || null;
   }
 
+  function imageIsData(value) {
+    return /^data:image\//i.test(String(value || ''));
+  }
+
+  function safeImagePreview(value) {
+    const text = String(value || '').trim();
+    if (!text) return '';
+    if (/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(text)) return text;
+    if (/^https?:\/\//i.test(text)) {
+      try {
+        const url = new URL(text);
+        if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+      } catch (error) { return ''; }
+      return '';
+    }
+    if (/^(assets|data)\/[^?#]+$/.test(text) && text.indexOf('..') < 0) return text;
+    return '';
+  }
+
+  function photoInfoText(item) {
+    const image = String((item && item.image) || '').trim();
+    if (!image) return 'Фото не прикреплено. Файл сжимается до 800 px и встраивается в контент, либо укажите ссылку или путь.';
+    if (imageIsData(image)) {
+      const kb = Math.max(1, Math.round((image.length * 0.75) / 1024));
+      return 'Загруженный файл встроен в контент · ~' + kb + ' КБ · виден на карточке блюда.';
+    }
+    return 'Указан путь или ссылка на фото — проверьте, что картинка открывается на сайте.';
+  }
+
+  function photoBlockHtml(item, index) {
+    const image = String((item && item.image) || '').trim();
+    const safe = safeImagePreview(image);
+    const urlValue = image && !imageIsData(image) ? image : '';
+    return '<div class="aitem-photo">' +
+      '<div class="aitem-photo-preview" data-photo-preview>' +
+        (safe ? '<img src="' + esc(safe) + '" alt="Фото блюда">' : '<span>Нет фото</span>') +
+      '</div>' +
+      '<div class="aitem-photo-side">' +
+        '<span class="aitem-photo-title">Фото блюда</span>' +
+        '<input type="text" class="afield-input" data-item-field="image" data-item-index="' + index + '" maxlength="1000" value="' + esc(urlValue) + '" placeholder="Ссылка или путь: assets/img/photo.webp">' +
+        '<div class="aitem-photo-actions">' +
+          '<label class="abtn abtn-ghost abtn-sm aitem-upload">Загрузить файл<input type="file" accept="image/*" data-item-photo-input data-item-index="' + index + '" hidden></label>' +
+          '<button type="button" class="abtn abtn-ghost abtn-sm" data-item-action="clear-photo" data-item-index="' + index + '" data-photo-clear' + (image ? '' : ' hidden') + '>Убрать фото</button>' +
+        '</div>' +
+        '<span class="ahint" data-photo-info>' + esc(photoInfoText(item)) + '</span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function updateItemPhotoUI(card, item) {
+    if (!card) return;
+    const image = String((item && item.image) || '').trim();
+    const safe = safeImagePreview(image);
+    const preview = $('[data-photo-preview]', card);
+    if (preview) preview.innerHTML = safe ? '<img src="' + esc(safe) + '" alt="Фото блюда">' : '<span>Нет фото</span>';
+    const clear = $('[data-photo-clear]', card);
+    if (clear) clear.hidden = !image;
+    const info = $('[data-photo-info]', card);
+    if (info) info.textContent = photoInfoText(item);
+    const urlInput = $('[data-item-field="image"]', card);
+    if (urlInput && imageIsData(image)) urlInput.value = '';
+  }
+
+  function updateItemPhotoCard(index) {
+    const cat = currentMenuCat();
+    if (!cat || !cat.items[index]) return;
+    const card = els.panelMenu.querySelector('.aitem[data-item-index="' + index + '"]');
+    if (card) updateItemPhotoUI(card, cat.items[index]);
+  }
+
+  function compressImageFile(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file || !/^image\//i.test(file.type)) {
+        reject(new Error('Выберите файл изображения: JPG, PNG или WebP'));
+        return;
+      }
+      if (file.size > 25 * 1024 * 1024) {
+        reject(new Error('Файл больше 25 МБ — выберите изображение поменьше'));
+        return;
+      }
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function () {
+        try {
+          const maxSide = 800;
+          const scale = Math.min(1, maxSide / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+          const width = Math.max(1, Math.round(img.naturalWidth * scale));
+          const height = Math.max(1, Math.round(img.naturalHeight * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, width, height);
+          URL.revokeObjectURL(objectUrl);
+          let mime = 'image/webp';
+          let quality = 0.72;
+          let data = canvas.toDataURL(mime, quality);
+          if (data.indexOf('data:image/webp') !== 0) {
+            mime = 'image/jpeg';
+            quality = 0.78;
+            data = canvas.toDataURL(mime, quality);
+          }
+          while (data.length > 160000 && quality > 0.4) {
+            quality -= 0.1;
+            data = canvas.toDataURL(mime, quality);
+          }
+          if (data.length > 190000) {
+            reject(new Error('Фото слишком тяжёлое даже после сжатия — выберите другое изображение'));
+            return;
+          }
+          resolve({ dataUrl: data, width: width, height: height, kb: Math.max(1, Math.round((data.length * 0.75) / 1024)) });
+        } catch (error) {
+          try { URL.revokeObjectURL(objectUrl); } catch (e) { /* ignore */ }
+          reject(new Error('Не удалось обработать изображение'));
+        }
+      };
+      img.onerror = function () {
+        try { URL.revokeObjectURL(objectUrl); } catch (e) { /* ignore */ }
+        reject(new Error('Не удалось открыть файл изображения'));
+      };
+      img.src = objectUrl;
+    });
+  }
+
+  async function handleItemPhotoFile(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    const index = Number(input.getAttribute('data-item-index'));
+    const cat = currentMenuCat();
+    const item = cat && cat.items[index];
+    if (!item) return;
+    const card = input.closest('.aitem');
+    const info = card && $('[data-photo-info]', card);
+    if (info) info.textContent = 'Сжимаем и обрабатываем фото…';
+    try {
+      const result = await compressImageFile(file);
+      const freshCat = currentMenuCat();
+      const freshItem = freshCat && freshCat.items[index];
+      if (!freshItem) return;
+      freshItem.image = result.dataUrl;
+      markDirty();
+      updateItemPhotoCard(index);
+      toast('Фото прикреплено: ' + result.width + '×' + result.height + ', ~' + result.kb + ' КБ', 'ok');
+    } catch (error) {
+      if (info) info.textContent = photoInfoText(item);
+      toast((error && error.message) || 'Не удалось загрузить фото', 'error');
+    }
+  }
+
   function renderMenuPanel() {
     const panel = els.panelMenu;
     if (!state.loaded) { panel.innerHTML = loadingMarkup(); return; }
@@ -746,6 +900,7 @@
               '<button type="button" class="icon-btn icon-btn-danger" data-item-action="delete" data-item-index="' + index + '" title="Удалить блюдо">✕</button>' +
             '</div>' +
           '</div>' +
+          photoBlockHtml(item, index) +
           '<div class="aitem-grid">' +
             '<label class="afield"><span>Название блюда</span><input type="text" data-item-field="name" data-item-index="' + index + '" maxlength="120" value="' + esc(item.name || '') + '"></label>' +
             '<label class="afield"><span>Цена</span><input type="text" data-item-field="price" data-item-index="' + index + '" maxlength="60" value="' + esc(item.price || '') + '" placeholder="520 ₽"></label>' +
@@ -771,7 +926,7 @@
     }
 
     panel.innerHTML =
-      '<div class="panel-head"><div><h2>Меню</h2><p>Категории, блюда, цены и описания. Всего позиций: ' + menu.reduce(function (sum, c) { return sum + (Array.isArray(c.items) ? c.items.length : 0); }, 0) + '. Изменения попадут на сайт после публикации.</p></div>' +
+      '<div class="panel-head"><div><h2>Меню</h2><p>Категории, блюда, цены, описания и фото. Всего позиций: ' + menu.reduce(function (sum, c) { return sum + (Array.isArray(c.items) ? c.items.length : 0); }, 0) + '. Фото прикрепляются к позициям кнопкой «Загрузить файл» и попадают на карточки блюд после публикации.</p></div>' +
       '<button type="button" class="abtn abtn-primary abtn-sm" data-save-content>Сохранить и опубликовать</button></div>' +
       '<div class="menu-editor">' +
         '<aside class="cat-panel"><h3>Категории</h3><p class="cat-panel-sub">Выберите категорию для редактирования</p>' +
@@ -826,6 +981,17 @@
     } else if (action === 'down' && index < cat.items.length - 1) {
       const tmp = cat.items[index + 1]; cat.items[index + 1] = cat.items[index]; cat.items[index] = tmp;
       markDirty(); renderMenuPanel();
+    } else if (action === 'clear-photo') {
+      const item = cat.items[index];
+      if (!item) return;
+      item.image = '';
+      markDirty();
+      const card = els.panelMenu.querySelector('.aitem[data-item-index="' + index + '"]');
+      if (card) {
+        const urlInput = $('[data-item-field="image"]', card);
+        if (urlInput) urlInput.value = '';
+        updateItemPhotoUI(card, item);
+      }
     } else if (action === 'delete') {
       const item = cat.items[index];
       if (!item) return;
@@ -1289,9 +1455,10 @@
       const cat = currentMenuCat();
       const index = Number(target.getAttribute('data-item-index'));
       const fieldName = target.getAttribute('data-item-field');
-      if (cat && cat.items[index] && ['name', 'price', 'weight', 'desc'].indexOf(fieldName) >= 0) {
-        cat.items[index][fieldName] = target.value;
+      if (cat && cat.items[index] && ['name', 'price', 'weight', 'desc', 'image'].indexOf(fieldName) >= 0) {
+        cat.items[index][fieldName] = fieldName === 'image' ? target.value.trim() : target.value;
         markDirty();
+        if (fieldName === 'image') updateItemPhotoCard(index);
       }
       return;
     }
@@ -1310,6 +1477,10 @@
   function onContentChange(event) {
     const target = event.target;
     if (!(target instanceof Element)) return;
+    if (target.matches && target.matches('[data-item-photo-input]')) {
+      handleItemPhotoFile(target);
+      return;
+    }
     if (target.matches && target.matches('[data-setting-toggle]')) {
       toggleChatSetting(target.getAttribute('data-setting-toggle'), target.checked, target);
     }
@@ -1356,6 +1527,12 @@
     els.adminContent.addEventListener('input', onContentInput);
     els.adminContent.addEventListener('change', onContentChange);
     els.adminContent.addEventListener('submit', onContentSubmit);
+    els.adminContent.addEventListener('error', function (event) {
+      const img = event.target;
+      if (img && img.tagName === 'IMG' && img.closest && img.closest('[data-photo-preview]')) {
+        img.closest('[data-photo-preview]').innerHTML = '<span>Не удалось загрузить</span>';
+      }
+    }, true);
 
     els.confirmOk.addEventListener('click', function () { closeConfirm(true); });
     els.confirmCancel.addEventListener('click', function () { closeConfirm(false); });
