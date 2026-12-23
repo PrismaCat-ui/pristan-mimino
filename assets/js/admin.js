@@ -189,6 +189,9 @@
       els.loginPass.value = '';
       els.loginView.hidden = true;
       els.adminView.hidden = false;
+      updateSaveUI();
+      state.tab = 'overview';
+      switchTab('overview');
       await loadAll();
     } else {
       els.loginError.textContent = 'Неверный пароль. Попробуйте ещё раз.';
@@ -1432,6 +1435,9 @@
     if (logged) {
       els.loginView.hidden = true;
       els.adminView.hidden = false;
+      updateSaveUI();
+      state.tab = 'overview';
+      switchTab('overview');
       loadAll();
     } else {
       showLogin();
